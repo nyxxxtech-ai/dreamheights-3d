@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0d101a;
+    --bg-surface: #131a2c;
+    --bg-elevated: #192642;
+    --color-limestone: #f6f6f1;
+    --color-powder-sky: #bad1de;
+    --color-gold: #d5b23d;
+    --border-hairline: rgba(246, 246, 241, 0.12);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--color-limestone);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+}
+
+.frame-cross {
+  position: relative;
+}
+
+.frame-cross::before, .frame-cross::after {
+  content: '';
+  position: absolute;
+  background-color: var(--border-hairline);
+}
+
+.bg-arch-grid {
+  background-size: 80px 80px;
+  background-image: 
+    linear-gradient(to right, rgba(246, 246, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 246, 241, 0.03) 1px, transparent 1px);
+}
+
+@keyframes pin-ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-pin-ripple {
+  animation: pin-ripple 2.6s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.animate-pin-ripple-delayed {
+  animation: pin-ripple 2.6s cubic-bezier(0.25, 1, 0.5, 1) infinite 1.3s;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0d101a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(246, 246, 241, 0.2);
+  border-radius: 2px;
+}
